@@ -36,13 +36,16 @@ final class MySqlConnection implements DbConnectionInterface
     }
 
     /**
+     * @param array<string, int|string> $params the value of each :name in the query
+     *
      * @return array<mixed>
      */
-    public function query(string $query): array
+    public function query(string $query, array $params = []): array
     {
-        /** @var PDOStatement $smt */
-        $smt = $this->connection->query($query);
+        /** @var PDOStatement $statement */
+        $statement = $this->connection->prepare($query);
+        $statement->execute($params);
 
-        return $smt->fetchAll(PDO::FETCH_ASSOC);
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
     }
 }

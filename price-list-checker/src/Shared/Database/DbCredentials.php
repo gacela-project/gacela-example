@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Shared\Database;
 
+use RuntimeException;
+
 final class DbCredentials
 {
     private string $connection;
@@ -21,12 +23,14 @@ final class DbCredentials
      */
     public static function fromArray(array $array): self
     {
+        $settings = $array['sodb'] ?? [];
+
         return new self(
-            $array['sodb']['connection'] ?? 'connection not defined in config',
-            $array['sodb']['username'] ?? 'username not defined in config',
-            $array['sodb']['password'] ?? 'password not defined in config',
-            $array['sodb']['characterset'] ?? 'characterset not defined in config',
-            $array['sodb']['clientId'] ?? 1
+            self::required('connection', $settings['connection'] ?? ''),
+            self::required('username', $settings['username'] ?? ''),
+            self::required('password', $settings['password'] ?? ''),
+            self::required('characterset', $settings['characterset'] ?? ''),
+            $settings['clientId'] ?? 1
         );
     }
 
@@ -72,5 +76,14 @@ final class DbCredentials
     public function clientId(): int
     {
         return $this->clientId;
+    }
+
+    private static function required(string $name, string $value): string
+    {
+        if ('' === $value) {
+            throw new RuntimeException('Missing database setting: ' . $name);
+        }
+
+        return $value;
     }
 }

@@ -31,8 +31,6 @@ final class PriceListCheckerCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $output->writeln('<fg=yellow>This is just a "Proof of concept", the data used is from a Fake DB Connection!</>');
-
         $errors = $this->getFacade()->checkPrices($input->getOptions());
         $output->writeln(array_map(strval(...), $errors));
 

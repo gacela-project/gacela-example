@@ -32,10 +32,12 @@ final class PriceRepository implements PriceRepositoryInterface
             FROM ACTUAL_PRICES ap
             LEFT JOIN BASE_PRICES bp ON (ap.id_actual_price = bp.id_base_price)
             WHERE ap.error_found = 1
-            AND ap.updated_at > {$checkerQueryParams->minLastUpdateDate()}
+            AND ap.updated_at > :min_last_update_date
 SQL;
         /** @var list<array<string, null|scalar>> $queryResult */
-        $queryResult = $this->dbConnection->query($query);
+        $queryResult = $this->dbConnection->query($query, [
+            'min_last_update_date' => $checkerQueryParams->minLastUpdateDate(),
+        ]);
 
         return $this->mapQueryResultToTransfer($queryResult);
     }
