@@ -43,10 +43,17 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
 
-      # comment-spam-score calls a real service, so its tests cover it instead.
+      # comment-spam-score calls a real service, so only its tests run.
       - name: Run the example
         if: matrix.example != 'comment-spam-score'
         run: php app.php
+
+      # Its output is committed, so a change in Gacela's templates shows up here.
+      - name: Check the generated modules
+        if: matrix.example == 'using-gacela-cli'
+        run: |
+          git add --intent-to-add src
+          git diff --exit-code -- src
 
       - name: Run the tests
         if: hashFiles(format('{0}/phpunit.xml', matrix.example)) != ''
