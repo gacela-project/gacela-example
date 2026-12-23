@@ -8,7 +8,7 @@ use App\CustomConfigExample\Domain\Adder;
 use Gacela\Framework\AbstractFactory;
 
 /**
- * @method Config getConfig()
+ * @extends AbstractFactory<Config>
  */
 final class Factory extends AbstractFactory
 {

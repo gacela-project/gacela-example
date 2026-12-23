@@ -12,8 +12,7 @@ An example of how can you use a custom config in Gacela
 
 With `gacela.php` you can define your own custom config reader.
 ```php
-public function config(ConfigBuilder $configBuilder): void
-{
-    $configBuilder->add('config/*.custom', '', CustomConfigReader::class);
-}
+return static function (GacelaConfig $config): void {
+    $config->addAppConfig('config/*.custom', '', CustomConfigReader::class);
+};
 ```

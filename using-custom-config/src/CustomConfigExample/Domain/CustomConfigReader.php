@@ -17,8 +17,12 @@ final class CustomConfigReader implements ConfigReaderInterface
         $config = [];
         $lines = file($absolutePath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 
+        if (false === $lines) {
+            return [];
+        }
+
         foreach ($lines as $line) {
-            [$name, $value] = explode('=', $line, 2);
+            [$name, $value] = array_pad(explode('=', $line, 2), 2, '');
             $config[trim($name)] = trim($value);
         }
 

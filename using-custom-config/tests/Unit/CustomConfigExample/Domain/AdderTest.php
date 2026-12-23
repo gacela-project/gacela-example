@@ -6,21 +6,12 @@ namespace Tests\Unit\CustomConfigExample\Domain;
 
 use App\CustomConfigExample\Domain\Adder;
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class AdderTest extends TestCase
 {
-    /**
-     * @dataProvider providerAdd
-     */
-    public function test_it_can_add(int $expected, array $numbers): void
-    {
-        $facade = new Adder();
-
-        self::assertSame($expected, $facade->add(...$numbers));
-    }
-
-    public function providerAdd(): Generator
+    public static function providerAdd(): Generator
     {
         yield 'when no numbers, the result is zero' => [
             'expected' => 0,
@@ -41,5 +32,13 @@ final class AdderTest extends TestCase
             'expected' => 10,
             'numbers' => [1, 2, 3, 4],
         ];
+    }
+
+    #[DataProvider('providerAdd')]
+    public function test_it_can_add(int $expected, array $numbers): void
+    {
+        $facade = new Adder();
+
+        self::assertSame($expected, $facade->add(...$numbers));
     }
 }
