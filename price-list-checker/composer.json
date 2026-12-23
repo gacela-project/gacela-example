@@ -1,18 +1,16 @@
 {
     "require": {
-        "php": ">=8.1",
-        "gacela-project/gacela": "^1.4",
-        "symfony/console": "^5.4"
+        "php": ">=8.3",
+        "gacela-project/gacela": "^2.9",
+        "symfony/console": "^7.4"
     },
     "require-dev": {
         "ext-pdo": "*",
-        "roave/security-advisories": "dev-latest",
-        "symfony/var-dumper": "^5.4",
-        "phpunit/phpunit": "^9.5",
-        "phpstan/phpstan": "^1.9",
-        "vimeo/psalm": "4.*",
-        "friendsofphp/php-cs-fixer": "3.*",
-        "gacela-project/phpstan-extension": "0.4"
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.2",
+        "phpunit/phpunit": "^12.5",
+        "symfony/var-dumper": "^7.4",
+        "vimeo/psalm": "^6.16"
     },
     "autoload": {
         "psr-4": {
@@ -31,7 +29,8 @@
         ],
         "test-quality": [
             "@csrun",
-            "@psalm"
+            "@psalm",
+            "@phpstan"
         ],
         "test-phpunit": "./vendor/bin/phpunit",
         "test-coverage": "XDEBUG_MODE=coverage ./vendor/bin/phpunit --coverage-html data/coverage",
@@ -41,11 +40,6 @@
         "csrun": "./vendor/bin/php-cs-fixer fix --dry-run"
     },
     "config": {
-        "allow-plugins": {
-            "composer/package-versions-deprecated": true
-        },
-        "platform": {
-            "php": "8.1"
-        }
+        "sort-packages": true
     }
 }

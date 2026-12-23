@@ -1,12 +1,21 @@
 includes:
-    - phpstan-baseline.neon
-    - vendor/gacela-project/phpstan-extension/extension.neon
+    - vendor/gacela-project/gacela/phpstan-gacela.neon
 
 parameters:
     level: max
     paths:
-        - %currentWorkingDirectory%/src/
+        - src/
 
-    gacela:
-        modulesNamespace: App\
-        excludedNamespaces: [App\Shared]
+services:
+    -
+        class: Gacela\PHPStan\Rules\CrossModuleViaFacadeRule
+        tags: [phpstan.rules.rule]
+        arguments:
+            rootNamespace: App
+            sharedNamespaces: [App\Shared]
+    -
+        class: Gacela\PHPStan\Rules\CrossModuleMethodCallRule
+        tags: [phpstan.rules.rule]
+        arguments:
+            rootNamespace: App
+            sharedNamespaces: [App\Shared]

@@ -14,6 +14,9 @@ namespace App\Shared\Database;
  */
 final class FakeConnection implements DbConnectionInterface
 {
+    /**
+     * @return array<mixed>
+     */
     public function query(string $query): array
     {
         return [

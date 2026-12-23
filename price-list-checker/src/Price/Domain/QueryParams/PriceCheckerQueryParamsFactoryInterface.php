@@ -8,5 +8,8 @@ use App\Shared\Transfer\PriceCheckerQueryParams;
 
 interface PriceCheckerQueryParamsFactoryInterface
 {
+    /**
+     * @param array<mixed> $params
+     */
     public function createFromArray(array $params): PriceCheckerQueryParams;
 }

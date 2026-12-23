@@ -16,14 +16,17 @@ final class DbCredentials
 
     private int $clientId;
 
+    /**
+     * @param array{sodb?: array{connection?: string, username?: string, password?: string, characterset?: string, clientId?: int}} $array
+     */
     public static function fromArray(array $array): self
     {
         return new self(
-            (string) ($array['sodb']['connection'] ?? 'connection not defined in config'),
-            (string) ($array['sodb']['username'] ?? 'username not defined in config'),
-            (string) ($array['sodb']['password'] ?? 'password not defined in config'),
-            (string) ($array['sodb']['characterset'] ?? 'characterset not defined in config'),
-            (int) ($array['sodb']['clientId'] ?? 'clientId not defined in config')
+            $array['sodb']['connection'] ?? 'connection not defined in config',
+            $array['sodb']['username'] ?? 'username not defined in config',
+            $array['sodb']['password'] ?? 'password not defined in config',
+            $array['sodb']['characterset'] ?? 'characterset not defined in config',
+            $array['sodb']['clientId'] ?? 1
         );
     }
 

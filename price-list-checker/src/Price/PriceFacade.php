@@ -8,11 +8,13 @@ use App\Price\Domain\CheckerErrorsResult;
 use Gacela\Framework\AbstractFacade;
 
 /**
- * @method PriceFactory getFactory()
+ * @extends AbstractFacade<PriceFactory>
  */
 final class PriceFacade extends AbstractFacade
 {
     /**
+     * @param array<mixed> $options
+     *
      * @return list<CheckerErrorsResult>
      */
     public function checkPrices(array $options): array

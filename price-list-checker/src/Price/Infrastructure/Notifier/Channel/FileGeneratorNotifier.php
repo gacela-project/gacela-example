@@ -26,8 +26,6 @@ final class FileGeneratorNotifier implements ChannelInterface
 
         $errorMessages = array_map(static fn (CheckerErrorsResult $e) => $e->content(), $errors);
 
-        $fileHandler = fopen($this->projectDir . '/' . self::FILENAME, 'wb+');
-        fwrite($fileHandler, implode(PHP_EOL, $errorMessages));
-        fclose($fileHandler);
+        file_put_contents($this->projectDir . '/' . self::FILENAME, implode(PHP_EOL, $errorMessages));
     }
 }

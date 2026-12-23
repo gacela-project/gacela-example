@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Tests\Integration\PriceListChecker;
+namespace Tests\Integration\Price;
 
-use App\PriceListChecker\Infrastructure\Command\PriceListCheckerCommand;
-use App\PriceListChecker\Infrastructure\Notifier\Channel\FileGeneratorNotifier;
+use App\Price\Infrastructure\Command\PriceListCheckerCommand;
+use App\Price\Infrastructure\Notifier\Channel\FileGeneratorNotifier;
+use App\Shared\Database\DbConnectionInterface;
+use App\Shared\Database\FakeConnection;
+use Gacela\Framework\Bootstrap\GacelaConfig;
 use Gacela\Framework\Gacela;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Input\InputInterface;
@@ -17,7 +20,9 @@ final class PriceListCheckerCommandTest extends TestCase
 
     public function setUp(): void
     {
-        Gacela::bootstrap(__DIR__);
+        Gacela::bootstrap(__DIR__, static function (GacelaConfig $config): void {
+            $config->addBinding(DbConnectionInterface::class, FakeConnection::class);
+        });
     }
 
     public function test_generic_regression_test_using_default_db_connection(): void

@@ -15,5 +15,5 @@ use Symfony\Component\Console\Application;
 Gacela::bootstrap($dir, GacelaConfig::defaultPhpConfig());
 
 $application = new Application();
-$application->add(new PriceListCheckerCommand());
+$application->addCommand(new PriceListCheckerCommand());
 $application->run();

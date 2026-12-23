@@ -14,16 +14,14 @@ use App\Price\Domain\QueryParams\PriceCheckerQueryParamsFactoryInterface;
 use App\Price\Infrastructure\Notifier\Channel\EmailNotifier;
 use App\Price\Infrastructure\Notifier\Channel\FileGeneratorNotifier;
 use App\Price\Infrastructure\Repository\PriceRepository;
+use Gacela\Framework\AbstractConfig;
 use Gacela\Framework\AbstractFactory;
-use Gacela\Framework\DocBlockResolverAwareTrait;
 
 /**
- * @method PriceRepository getRepository()
+ * @extends AbstractFactory<AbstractConfig>
  */
 final class PriceFactory extends AbstractFactory
 {
-    use DocBlockResolverAwareTrait;
-
     public function createPriceListChecker(): PriceListChecker
     {
         return new PriceListChecker(
@@ -38,7 +36,7 @@ final class PriceFactory extends AbstractFactory
     private function createFormatPricingErrorChecker(): PriceFormatErrorChecker
     {
         return new PriceFormatErrorChecker(
-            $this->getRepository()
+            $this->make(PriceRepository::class)
         );
     }
 

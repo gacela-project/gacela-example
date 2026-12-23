@@ -35,11 +35,14 @@ final class MySqlConnection implements DbConnectionInterface
         $this->connection = $connection;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function query(string $query): array
     {
         /** @var PDOStatement $smt */
         $smt = $this->connection->query($query);
 
-        return $smt->fetchAll();
+        return $smt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

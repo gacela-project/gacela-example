@@ -38,16 +38,24 @@ final class OracleConnection implements DbConnectionInterface
         $this->connection = $connection;
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function query(string $query): array
     {
-        $query = trim(preg_replace('/\s\s+/', ' ', $query));
-        $sql = oci_parse($this->connection, $query);
+        $sql = oci_parse($this->connection, trim((string) preg_replace('/\s\s+/', ' ', $query)));
+
+        if (false === $sql) {
+            throw new RuntimeException('The query could not be parsed');
+        }
         oci_execute($sql);
 
-        $result = [];
-        /** @psalm-suppress UndefinedConstant,NullArgument */
-        $nrows = oci_fetch_all($sql, $result, 0, null, OCI_FETCHSTATEMENT_BY_ROW + OCI_ASSOC);
+        $rows = [];
 
-        return $result;
+        while (false !== ($row = oci_fetch_assoc($sql))) {
+            $rows[] = $row;
+        }
+
+        return $rows;
     }
 }

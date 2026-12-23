@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Price\Domain\QueryParams;
 
 use App\Shared\Transfer\PriceCheckerQueryParams;
+use DateInterval;
+use DateTimeImmutable;
 
 final class PriceCheckerQueryParamsFactory implements PriceCheckerQueryParamsFactoryInterface
 {
@@ -18,6 +20,9 @@ final class PriceCheckerQueryParamsFactory implements PriceCheckerQueryParamsFac
         $this->currentDate = $currentDate;
     }
 
+    /**
+     * @param array<mixed> $params
+     */
     public function createFromArray(array $params): PriceCheckerQueryParams
     {
         $minLastDate = $this->extractMinLastDate($params);
@@ -25,15 +30,16 @@ final class PriceCheckerQueryParamsFactory implements PriceCheckerQueryParamsFac
         return new PriceCheckerQueryParams($minLastDate);
     }
 
+    /**
+     * @param array<mixed> $params
+     */
     private function extractMinLastDate(array $params): string
     {
-        $days = (isset($params['days']) && 0 !== (int) $params['days'])
-            ? (int) $params['days']
-            : self::DEFAULT_MAX_DAYS;
+        $days = filter_var($params['days'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]])
+            ?: self::DEFAULT_MAX_DAYS;
 
-        return date_format(date_sub(
-            date_create($this->currentDate),
-            date_interval_create_from_date_string($days . ' days')
-        ), 'Y-m-d 00:00:00');
+        return (new DateTimeImmutable($this->currentDate))
+            ->sub(new DateInterval("P{$days}D"))
+            ->format('Y-m-d 00:00:00');
     }
 }

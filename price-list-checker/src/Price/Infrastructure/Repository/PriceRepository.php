@@ -34,13 +34,14 @@ final class PriceRepository implements PriceRepositoryInterface
             WHERE ap.error_found = 1
             AND ap.updated_at > {$checkerQueryParams->minLastUpdateDate()}
 SQL;
+        /** @var list<array<string, null|scalar>> $queryResult */
         $queryResult = $this->dbConnection->query($query);
 
         return $this->mapQueryResultToTransfer($queryResult);
     }
 
     /**
-     * @param array<array{id:int, product_sku:string, currency:string, description:string, price:int}> $queryResult
+     * @param list<array<string, null|scalar>> $queryResult
      *
      * @return list<PriceTransfer>
      */
@@ -48,11 +49,11 @@ SQL;
     {
         return array_map(
             static fn (array $row) => (new PriceTransfer())
-                ->setId($row['id'] ?? 0)
-                ->setProductSku($row['product_sku'] ?? '')
-                ->setCurrency($row['currency'] ?? '')
-                ->setDescription($row['description'] ?? '')
-                ->setPrice($row['price'] ?? 0),
+                ->setId((int) ($row['id'] ?? 0))
+                ->setProductSku((string) ($row['product_sku'] ?? ''))
+                ->setCurrency((string) ($row['currency'] ?? ''))
+                ->setDescription((string) ($row['description'] ?? ''))
+                ->setPrice((int) ($row['price'] ?? 0)),
             $queryResult
         );
     }

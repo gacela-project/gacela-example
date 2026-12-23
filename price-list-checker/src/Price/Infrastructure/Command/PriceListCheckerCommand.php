@@ -5,18 +5,17 @@ declare(strict_types=1);
 namespace App\Price\Infrastructure\Command;
 
 use App\Price\PriceFacade;
-use Gacela\Framework\DocBlockResolverAwareTrait;
+use Gacela\Framework\ServiceResolver\ServiceMap;
+use Gacela\Framework\ServiceResolverAwareTrait;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-/**
- * @method PriceFacade getFacade()
- */
+#[ServiceMap(method: 'getFacade', className: PriceFacade::class)]
 final class PriceListCheckerCommand extends Command
 {
-    use DocBlockResolverAwareTrait;
+    use ServiceResolverAwareTrait;
 
     protected function configure(): void
     {
@@ -25,7 +24,7 @@ final class PriceListCheckerCommand extends Command
             ->addOption(
                 'days',
                 null,
-                InputArgument::OPTIONAL,
+                InputOption::VALUE_REQUIRED,
                 'Number of days that you will consider in your prices changes'
             );
     }
@@ -34,11 +33,8 @@ final class PriceListCheckerCommand extends Command
     {
         $output->writeln('<fg=yellow>This is just a "Proof of concept", the data used is from a Fake DB Connection!</>');
 
-        /** @var null|array $options */
-        $options = $input->getOptions();
-
-        $errors = $this->getFacade()->checkPrices($options ?? []);
-        $output->writeln($errors);
+        $errors = $this->getFacade()->checkPrices($input->getOptions());
+        $output->writeln(array_map(strval(...), $errors));
 
         return self::SUCCESS;
     }
