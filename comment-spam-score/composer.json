@@ -1,15 +1,13 @@
 {
     "require": {
-        "php": ">=8.1",
-        "gacela-project/gacela": "@stable",
-        "symfony/http-client": "^5.4"
+        "php": ">=8.3",
+        "gacela-project/gacela": "^2.9",
+        "symfony/http-client": "^7.4"
     },
     "require-dev": {
-        "roave/security-advisories": "dev-latest",
-        "symfony/var-dumper": "^5.4",
-        "phpunit/phpunit": "^9.5",
-        "vimeo/psalm": "4.*",
-        "friendsofphp/php-cs-fixer": "3.*"
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpunit/phpunit": "^12.5",
+        "vimeo/psalm": "^6.16"
     },
     "autoload": {
         "psr-4": {
@@ -37,11 +35,6 @@
         "csrun": "./vendor/bin/php-cs-fixer --allow-risky=yes fix --dry-run"
     },
     "config": {
-        "allow-plugins": {
-            "composer/package-versions-deprecated": true
-        },
-        "platform": {
-            "php": "8.1"
-        }
+        "sort-packages": true
     }
 }

@@ -9,7 +9,7 @@ use Gacela\Framework\AbstractFactory;
 use Symfony\Component\HttpClient\HttpClient;
 
 /**
- * @method CommentConfig getConfig()
+ * @extends AbstractFactory<CommentConfig>
  */
 final class CommentFactory extends AbstractFactory
 {

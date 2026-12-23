@@ -14,7 +14,7 @@ final class CommentConfig extends AbstractConfig
     {
         return sprintf(
             'https://%s.rest.akismet.com/1.1/comment-check',
-            $this->get(self::AKISMET_KEY)
+            $this->getString(self::AKISMET_KEY)
         );
     }
 }

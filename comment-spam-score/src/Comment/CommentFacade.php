@@ -7,13 +7,13 @@ namespace App\Comment;
 use Gacela\Framework\AbstractFacade;
 
 /**
- * @method static CommentFactory getFactory()
+ * @extends AbstractFacade<CommentFactory>
  */
 final class CommentFacade extends AbstractFacade
 {
-    public static function getSpamScore(string $comment): int
+    public function getSpamScore(string $comment): int
     {
-        return self::getFactory()
+        return $this->getFactory()
             ->createSpamChecker()
             ->getSpamScore($comment);
     }
