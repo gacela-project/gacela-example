@@ -10,6 +10,9 @@
          cacheDirectory=".phpunit.cache"
 >
     <testsuites>
+        <testsuite name="integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
         <testsuite name="unit">
             <directory>tests/Unit</directory>
         </testsuite>
