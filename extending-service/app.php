@@ -3,7 +3,7 @@
 
 declare(strict_types = 1);
 
-use ExtendingService\Calculator\CalculatorDependencyProvider;
+use ExtendingService\Calculator\CalculatorProvider;
 use ExtendingService\Calculator\CalculatorFacade;
 use ExtendingService\Calculator\Domain\ProductOperation;
 use Gacela\Framework\Bootstrap\GacelaConfig;
@@ -13,10 +13,8 @@ require __DIR__ . '/vendor/autoload.php';
 
 Gacela::bootstrap(__DIR__, static function (GacelaConfig $config) {
     $config->extendService(
-        CalculatorDependencyProvider::OPERATIONS,
-        static function (array &$arrayObject): void {
-            $arrayObject[] = new ProductOperation();
-        }
+        CalculatorProvider::OPERATIONS,
+        static fn (array $operations): array => [...$operations, new ProductOperation()],
     );
 });
 
@@ -25,8 +23,8 @@ $result = $facade->applyOperations(5, 5);
 dump($result);
 /**
  * It applies:
- * - SumOperation     [defined in CalculatorDependencyProvider class]
- * - ProductOperation [defined in extendService() method ☝️line 18]
+ * - SumOperation     [defined in the CalculatorProvider class]
+ * - ProductOperation [added by extendService() above]
  *
  * 5+5(=10) * 5*5(=25) = 250
  */

@@ -1,11 +1,10 @@
 {
     "require": {
-        "php": ">=8.1",
-        "gacela-project/gacela": "@stable"
+        "php": ">=8.3",
+        "gacela-project/gacela": "^2.9"
     },
     "require-dev": {
-        "roave/security-advisories": "dev-latest",
-        "symfony/var-dumper": "^5.4"
+        "symfony/var-dumper": "^7.4"
     },
     "autoload": {
         "psr-4": {
@@ -13,11 +12,6 @@
         }
     },
     "config": {
-        "allow-plugins": {
-            "composer/package-versions-deprecated": true
-        },
-        "platform": {
-            "php": "8.1"
-        }
+        "sort-packages": true
     }
 }
