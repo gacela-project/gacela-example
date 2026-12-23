@@ -7,7 +7,7 @@ namespace App\FullNameCustomModule;
 use Gacela\Framework\AbstractFactory;
 
 /**
- * @method FullNameCustomModuleConfig getConfig()
+ * @extends AbstractFactory<FullNameCustomModuleConfig>
  */
 final class FullNameCustomModuleFactory extends AbstractFactory
 {
