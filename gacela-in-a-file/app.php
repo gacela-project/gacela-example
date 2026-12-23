@@ -9,16 +9,15 @@ declare(strict_types=1);
 require __DIR__ . '/vendor/autoload.php';
 
 use Gacela\Framework\AbstractConfig;
-use Gacela\Framework\AbstractDependencyProvider;
 use Gacela\Framework\AbstractFacade;
 use Gacela\Framework\AbstractFactory;
-use Gacela\Framework\ClassResolver\GlobalInstance\AnonymousGlobal;
+use Gacela\Framework\AbstractProvider;
 use Gacela\Framework\Container\Container;
 use Gacela\Framework\Gacela;
 
-$contextName = basename(__FILE__, '.php');
+Gacela::bootstrap(__DIR__);
 
-interface ExternalGreeterInterface # will be used in the DependencyProvider
+interface ExternalGreeterInterface # will be used in the Provider
 {
     public function greet(string $name): string;
 }
@@ -28,8 +27,7 @@ interface InternalGreeterInterface # will be used in the Factory
     public function greet(string $name): string;
 }
 
-AnonymousGlobal::addGlobal(
-    $contextName,
+Gacela::addGlobal(
     new class() extends AbstractConfig {
         /** @return list<int> */
         public function getValues(): array
@@ -39,9 +37,8 @@ AnonymousGlobal::addGlobal(
     }
 );
 
-AnonymousGlobal::addGlobal(
-    $contextName,
-    new class() extends AbstractDependencyProvider {
+Gacela::addGlobal(
+    new class() extends AbstractProvider {
         public function provideModuleDependencies(Container $container): void
         {
             $container->set('external-greeter', new class() implements ExternalGreeterInterface {
@@ -54,8 +51,7 @@ AnonymousGlobal::addGlobal(
     }
 );
 
-AnonymousGlobal::addGlobal(
-    $contextName,
+Gacela::addGlobal(
     new class() extends AbstractFactory {
         /** @return list<int> */
         public function getConfigValues(): array
@@ -65,7 +61,7 @@ AnonymousGlobal::addGlobal(
 
         public function createGreeter(): InternalGreeterInterface
         {
-            /** @var ExternalGreeterInterface $myService */
+            /** @var ExternalGreeterInterface $externalGreeter */
             $externalGreeter = $this->getProvidedDependency('external-greeter');
 
             return new class($externalGreeter) implements InternalGreeterInterface {
@@ -84,8 +80,6 @@ AnonymousGlobal::addGlobal(
         }
     }
 );
-
-Gacela::bootstrap(__DIR__);
 
 $facade = new class() extends AbstractFacade {
     public function getConfigValues(): array
