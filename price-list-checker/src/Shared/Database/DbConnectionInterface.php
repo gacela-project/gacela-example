@@ -6,5 +6,10 @@ namespace App\Shared\Database;
 
 interface DbConnectionInterface
 {
-    public function query(string $query): array;
+    /**
+     * @param array<string, int|string> $params the value of each :name in the query
+     *
+     * @return array<mixed>
+     */
+    public function query(string $query, array $params = []): array;
 }

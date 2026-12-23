@@ -14,6 +14,12 @@ require $autoloadPath;
 
 Gacela::bootstrap($cwd);
 
-exec('vendor/bin/gacela make:module    App/FullNameCustomModule', $output);
-exec('vendor/bin/gacela make:module -s App/SortNameModule', $output);
+# --force, because the modules already exist in src/
+foreach (['App/FullNameCustomModule', '--short-name App/SortNameModule'] as $arguments) {
+    exec('vendor/bin/gacela make:module --force ' . $arguments, $output, $resultCode);
+    if ($resultCode !== 0) {
+        exit($resultCode);
+    }
+}
+
 dump($output);

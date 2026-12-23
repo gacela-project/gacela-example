@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Unit\PriceListChecker\Domain\ErrorChecker;
+namespace Tests\Unit\Price\Domain\ErrorChecker;
 
-use App\Price\PriceRepositoryInterface;
-use App\PriceListChecker\Domain\CheckerErrorsResult;
-use App\PriceListChecker\Domain\ErrorChecker\PriceFormatErrorChecker;
+use App\Price\Domain\CheckerErrorsResult;
+use App\Price\Domain\ErrorChecker\PriceFormatErrorChecker;
+use App\Price\Domain\Repository\PriceRepositoryInterface;
 use App\Shared\Transfer\PriceCheckerQueryParams;
 use App\Shared\Transfer\PriceTransfer;
 use PHPUnit\Framework\TestCase;

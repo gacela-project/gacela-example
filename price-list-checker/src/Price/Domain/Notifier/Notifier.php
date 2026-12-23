@@ -14,7 +14,7 @@ final class Notifier implements NotifierInterface
 
     public function __construct(ChannelInterface ...$channels)
     {
-        $this->channels = $channels;
+        $this->channels = array_values($channels);
     }
 
     public function notify(CheckerErrorsResult ...$errors): void

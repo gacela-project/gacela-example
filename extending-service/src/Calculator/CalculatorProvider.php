@@ -5,10 +5,10 @@ declare(strict_types = 1);
 namespace ExtendingService\Calculator;
 
 use ExtendingService\Calculator\Domain\SumOperation;
-use Gacela\Framework\AbstractDependencyProvider;
+use Gacela\Framework\AbstractProvider;
 use Gacela\Framework\Container\Container;
 
-final class CalculatorDependencyProvider extends AbstractDependencyProvider
+final class CalculatorProvider extends AbstractProvider
 {
     public const OPERATIONS = 'OPERATIONS';
 

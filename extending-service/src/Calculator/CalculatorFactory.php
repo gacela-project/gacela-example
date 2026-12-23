@@ -12,7 +12,7 @@ final class CalculatorFactory extends AbstractFactory
     public function createCalculator(): Calculator
     {
         return new Calculator(
-            $this->getProvidedDependency(CalculatorDependencyProvider::OPERATIONS)
+            $this->getProvidedDependency(CalculatorProvider::OPERATIONS)
         );
     }
 }

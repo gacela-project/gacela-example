@@ -11,7 +11,7 @@ Gacela::bootstrap(__DIR__);
 
 exec('bin/console prices:check', $output, $resultCode);
 if ($resultCode !== 0) {
-    die('RESULT_CODE !== 0: ' . $resultCode);
+    exit($resultCode);
 }
 
 dump($output);

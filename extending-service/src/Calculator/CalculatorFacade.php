@@ -7,7 +7,7 @@ namespace ExtendingService\Calculator;
 use Gacela\Framework\AbstractFacade;
 
 /**
- * @method CalculatorFactory getFactory()
+ * @extends AbstractFacade<CalculatorFactory>
  */
 final class CalculatorFacade extends AbstractFacade
 {

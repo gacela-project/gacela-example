@@ -7,7 +7,7 @@ namespace App\FullNameCustomModule;
 use Gacela\Framework\AbstractFacade;
 
 /**
- * @method FullNameCustomModuleFactory getFactory()
+ * @extends AbstractFacade<FullNameCustomModuleFactory>
  */
 final class FullNameCustomModuleFacade extends AbstractFacade
 {

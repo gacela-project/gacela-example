@@ -29,6 +29,8 @@ final class PriceListChecker
     }
 
     /**
+     * @param array<mixed> $options
+     *
      * @return list<CheckerErrorsResult>
      */
     public function checkPrices(array $options): array

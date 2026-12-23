@@ -11,6 +11,6 @@ use Gacela\Framework\Gacela;
 
 Gacela::bootstrap(__DIR__, GacelaConfig::defaultPhpConfig());
 
-$score = CommentFacade::getSpamScore('Lorem ipsum!');
+$score = (new CommentFacade())->getSpamScore('Lorem ipsum!');
 
-echo sprintf('Spam Score: %d', $score) . PHP_EOL;
+echo "Spam score: {$score}" . PHP_EOL;

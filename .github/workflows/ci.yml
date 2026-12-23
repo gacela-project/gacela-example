@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # No lock file is committed, so a new release can break an example without a commit here.
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  example:
+    name: ${{ matrix.example }} on PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.3", "8.6"]
+        example:
+          - comment-spam-score
+          - extending-service
+          - gacela-in-a-file
+          - price-list-checker
+          - resolve-different-namespaces
+          - using-custom-config
+          - using-gacela-cli
+    defaults:
+      run:
+        working-directory: ${{ matrix.example }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer
+          ini-values: zend.assertions=1, assert.exception=1
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      # comment-spam-score calls a real service, so only its tests run.
+      - name: Run the example
+        if: matrix.example != 'comment-spam-score'
+        run: php app.php
+
+      # Its output is committed, so a change in Gacela's templates shows up here.
+      - name: Check the generated modules
+        if: matrix.example == 'using-gacela-cli'
+        run: |
+          git add --intent-to-add src
+          git diff --exit-code -- src
+
+      - name: Run the tests
+        if: hashFiles(format('{0}/phpunit.xml', matrix.example)) != ''
+        run: vendor/bin/phpunit
+
+      # php-cs-fixer does not run on PHP 8.6 yet.
+      - name: Check the code
+        if: matrix.php == '8.3' && hashFiles(format('{0}/phpunit.xml', matrix.example)) != ''
+        run: composer test-quality
