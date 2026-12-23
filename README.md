@@ -27,9 +27,9 @@ application-name
 │       ├── Infrastructure
 │       │   └── ...
 │       ├── Config.php
-│       ├── DependencyProvider.php
 │       ├── Facade.php
-│       └── Factory.php
+│       ├── Factory.php
+│       └── Provider.php
 │
 ├── tests
 │   └── ...
@@ -42,6 +42,8 @@ application-name
 You can check the full documentation in the official [website](https://gacela-project.com/).
 
 ### Run the examples
+
+You need PHP 8.3 or newer and Composer.
 
 ```bash
 git clone https://github.com/gacela-project/gacela-example.git
