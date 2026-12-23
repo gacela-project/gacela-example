@@ -20,8 +20,11 @@ final class CommentModuleTest extends TestCase
 
     public function test_the_key_in_config_local_wins_over_the_default(): void
     {
+        /** @var array{AKISMET_KEY: string} $local */
+        $local = require \dirname(__DIR__, 3) . '/config/local.php';
+
         self::assertSame(
-            'https://todo.rest.akismet.com/1.1/comment-check',
+            sprintf('https://%s.rest.akismet.com/1.1/comment-check', $local[CommentConfig::AKISMET_KEY]),
             (new CommentConfig())->getSpamCheckerEndpoint(),
         );
     }
